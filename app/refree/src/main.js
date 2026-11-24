@@ -32,11 +32,9 @@ function navigateTo(viewName) {
   const appContainer = document.getElementById("app");
   appContainer.classList.remove("visible");
 
-  // Aktív menüpont színezésének frissítése a felső sávban
   const navLinks = document.querySelectorAll(".nav-link");
   navLinks.forEach((link) => {
     if (link.getAttribute("data-view") === viewName) {
-      // Aktív státusz (pl. sötétebb piros háttér + fehér szöveg)
       link.classList.add("bg-red-950", "text-white");
       link.classList.remove("text-red-200");
     } else {
