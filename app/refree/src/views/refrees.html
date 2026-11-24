@@ -1,0 +1,192 @@
+<header
+  class="bg-linear-to-r from-red-800 to-red-950 text-white py-8 px-2 text-center"
+>
+  <h1 class="text-3xl font-extrabold mb-2">Játékvezetők Nyilvántartása</h1>
+  <p class="text-red-200 italic">
+    Új játékvezetők felvitele, módosítása és listázása
+  </p>
+</header>
+<main
+  class="max-w-4xl mx-auto my-8 bg-white p-8 rounded-lg shadow-sm border border-red-100"
+>
+  <div class="bg-red-50/50 p-6 rounded-lg border border-red-200 mb-8">
+    <h2 id="formTitle" class="text-2xl font-bold mb-4 text-red-900">
+      Új játékvezető felvétele
+    </h2>
+    <form id="refereeForm" class="space-y-4">
+      <input type="hidden" id="editIndex" value="-1" />
+      <div>
+        <label for="refName" class="block font-semibold mb-1 text-slate-700"
+          >Név:</label
+        >
+        <input
+          type="text"
+          id="refName"
+          placeholder="Pl. Kovács Péter"
+          class="w-full p-2.5 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600"
+        />
+        <span id="nameError" class="text-red-600 text-xs mt-1 block"></span>
+      </div>
+      <div>
+        <label for="refPhone" class="block font-semibold mb-1 text-slate-700"
+          >Telefonszám:</label
+        >
+        <input
+          type="text"
+          id="refPhone"
+          placeholder="Pl. +36301234567 vagy 06301234567"
+          class="w-full p-2.5 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600"
+        />
+        <span id="phoneError" class="text-red-600 text-xs mt-1 block"></span>
+      </div>
+      <div>
+        <label class="block font-semibold mb-2 text-slate-700"
+          >Kategória:</label
+        >
+        <div class="flex space-x-6 mb-3">
+          <label class="flex items-center space-x-2 cursor-pointer"
+            ><input
+              type="radio"
+              name="category"
+              value="FIFA"
+              checked
+              class="text-red-600 category-radio"
+            />
+            <span>FIFA</span></label
+          >
+          <label class="flex items-center space-x-2 cursor-pointer"
+            ><input
+              type="radio"
+              name="category"
+              value="Nemzeti"
+              class="text-red-600 category-radio"
+            />
+            <span>Nemzeti</span></label
+          >
+          <label class="flex items-center space-x-2 cursor-pointer"
+            ><input
+              type="radio"
+              name="category"
+              value="Megyei"
+              class="text-red-600 category-radio"
+            />
+            <span>Megyei</span></label
+          >
+        </div>
+        <div id="subCategoryWrapper" class="hidden mt-2">
+          <label
+            for="subCategorySelect"
+            id="subCategoryLabel"
+            class="block font-semibold mb-1 text-slate-700"
+            >Részletek:</label
+          >
+          <select
+            id="subCategorySelect"
+            class="w-full p-2.5 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600 bg-white"
+          ></select>
+        </div>
+      </div>
+      <div>
+        <label class="block font-semibold mb-2 text-slate-700"
+          >Rendelkezik-e autóval?</label
+        >
+        <div class="flex space-x-6">
+          <label class="flex items-center space-x-2 cursor-pointer"
+            ><input
+              type="radio"
+              name="hasCar"
+              value="Igen"
+              checked
+              class="text-red-600"
+            />
+            <span>Igen</span></label
+          >
+          <label class="flex items-center space-x-2 cursor-pointer"
+            ><input
+              type="radio"
+              name="hasCar"
+              value="Nem"
+              class="text-red-600"
+            />
+            <span>Nem</span></label
+          >
+        </div>
+      </div>
+      <div>
+        <label
+          class="flex items-center space-x-2 font-semibold text-slate-700 cursor-pointer"
+        >
+          <input
+            type="checkbox"
+            id="activeCheck"
+            checked
+            class="w-4 h-4 text-red-600 rounded"
+          />
+          <span>Aktív státusz</span>
+        </label>
+      </div>
+      <div>
+        <label for="refColor" class="block font-semibold mb-1 text-slate-700"
+          >Mez színe:</label
+        >
+        <input
+          type="color"
+          id="refColor"
+          value="#991b1b"
+          class="w-16 h-10 p-1 border border-slate-300 rounded-md cursor-pointer"
+        />
+      </div>
+      <div>
+        <label for="refDate" class="block font-semibold mb-1 text-slate-700"
+          >Engedély kiállítása:</label
+        >
+        <input
+          type="date"
+          id="refDate"
+          class="w-full p-2.5 border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-red-600"
+        />
+        <span id="dateError" class="text-red-600 text-xs mt-1 block"></span>
+      </div>
+      <div class="flex space-x-3">
+        <button
+          type="submit"
+          id="saveBtn"
+          class="bg-red-800 hover:bg-red-900 text-white font-semibold px-5 py-2.5 rounded-md transition-colors cursor-pointer"
+        >
+          Játékvezető Mentése
+        </button>
+        <button
+          type="button"
+          id="cancelBtn"
+          class="hidden bg-slate-500 hover:bg-slate-600 text-white font-semibold px-5 py-2.5 rounded-md transition-colors cursor-pointer"
+        >
+          Mégsem
+        </button>
+      </div>
+    </form>
+  </div>
+  <h2 class="text-2xl font-bold mb-4 text-red-900">
+    Regisztrált játékvezetők (JSON adatok)
+  </h2>
+  <div class="overflow-x-auto">
+    <table
+      id="refereeTable"
+      class="w-full border-collapse border border-slate-300 text-left"
+    >
+      <thead>
+        <tr class="bg-red-100 text-red-900">
+          <th class="border border-slate-300 p-3">Név</th>
+          <th class="border border-slate-300 p-3">Telefonszám</th>
+          <th class="border border-slate-300 p-3">Kategória</th>
+          <th class="border border-slate-300 p-3">Részlet / Megye</th>
+          <th class="border border-slate-300 p-3">Autó</th>
+          <th class="border border-slate-300 p-3">Státusz</th>
+          <th class="border border-slate-300 p-3">Dátum</th>
+          <th class="border border-slate-300 p-3">Mezszín</th>
+          <th class="border border-slate-300 p-3">Műveletek</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</main>

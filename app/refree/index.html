@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Játékvezető Portál</title>
+    <link rel="stylesheet" href="./src/style.css" />
+    <style>
+      .spa-wrapper {
+        opacity: 0;
+        transition: opacity 0.4s ease-in-out;
+      }
+      .spa-wrapper.visible {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body class="bg-red-50 text-slate-800 font-sans min-h-screen">
+    <nav
+      class="bg-red-900 text-white px-10 py-3 flex justify-between items-center fixed top-0 left-0 w-full z-50 shadow-md"
+    >
+      <a data-view="home" class="cursor-pointer flex items-center">
+        <img
+          src="./src/assets/heves.png"
+          alt="Heves Logo"
+          class="h-10 w-auto object-contain bg-white/10 p-1 rounded"
+        />
+      </a>
+      <div class="space-x-6 font-semibold">
+        <a
+          data-view="nyomtatvanyok"
+          class="nav-link text-red-200 hover:text-white cursor-pointer transition-colors px-3 py-1.5 rounded-md"
+        >
+          Nyomtatványok
+        </a>
+        <a
+          data-view="refrees"
+          class="nav-link text-red-200 hover:text-white cursor-pointer transition-colors px-3 py-1.5 rounded-md"
+          >Játékvezetők</a
+        >
+        <a
+          data-view="hirek"
+          class="nav-link text-red-200 hover:text-white cursor-pointer transition-colors px-3 py-1.5 rounded-md"
+          >Hírek</a
+        >
+        <a
+          data-view="contact"
+          class="nav-link text-red-200 hover:text-white cursor-pointer transition-colors px-3 py-1.5 rounded-md"
+          >Kapcsolat</a
+        >
+      </div>
+    </nav>
+    <div id="app" class="spa-wrapper pt-16"></div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
